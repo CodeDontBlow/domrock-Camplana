@@ -100,7 +100,7 @@ A simulação é um _backtest_: aplica a regra sobre vendas que já aconteceram 
 
 O cronograma abaixo apresenta visualmente a evolução planejada das principais entregas.
 
-<img src = "assets\roadmap.png"> 
+<img src = "assets\Roadmap.png"> 
 
  ---
  
