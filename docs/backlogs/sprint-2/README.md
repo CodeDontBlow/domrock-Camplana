@@ -59,6 +59,12 @@ Critérios utilizados para verificar se uma história foi desenvolvida, testada 
 
 
 
+https://github.com/user-attachments/assets/835cdfe4-4837-4bf9-8e92-4899ae7ef582
+
+
+
+
+
 ## 📋 Protótipo da Aplicação <a id="prototipo"></a>
 
 <div align="center"> 
