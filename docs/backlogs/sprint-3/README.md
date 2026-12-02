@@ -165,13 +165,6 @@ Critérios utilizados para verificar se uma história foi desenvolvida, testada 
 | Critérios de aceitação (Gherkin) | [gherkin.md](gherkin.md) |
 | Sprints anteriores | [Sprint 1](../sprint-1/README.md) · [Sprint 2](../sprint-2/README.md) |
 
-## 🏅 Sprint Burndown <a id="burndown"></a>
-
-<!-- Inserir o gráfico de burndown da Sprint 3 ao fim da sprint -->
-
-**Período:** 02/11/2026 a 23/11/2026. **Pontos entregues:** 63 (Must 34, Should 21 e Could 8), com capacidade estimada de 40.
-
-*O gráfico de burndown do Jira entra aqui.*
 
 ## 🎥 Demonstração <a id="demo"></a>
 
