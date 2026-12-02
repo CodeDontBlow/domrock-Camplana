@@ -5,6 +5,8 @@ Todas as alterações notáveis de infraestrutura, containers e orquestração s
 ## [Unreleased]
 
 ### Fixed
+- **`DomRock-Lana/requirements.txt`**:
+  - Adicionados `fastembed` e `chromadb` às dependências da Lana após verificação de que o módulo `app/rag/` (`embeddings.py`, `base_vetorial.py`) e o `Dockerfile` (pré-download do modelo ONNX em `/opt/modelos`) utilizam ambas as bibliotecas.
 - **`DomRock-Backend` (`GlobalExceptionHandler.java`, `LanaClient.java`)**:
   - Adicionado `@ExceptionHandler(Exception.class)` no `GlobalExceptionHandler` logando o stack trace completo (`log.error("Erro no {}", req.getRequestURI(), ex)`) e expondo `ex.getClass().getSimpleName() + ": " + ex.getMessage()` fora do profile `prod`.
   - Normalizada a `lanaUrl` em `LanaClient` removendo barras finais (`/+$`) antes de concatenar `/agent/invoke`, evitando barra dupla (`//agent/invoke`).
