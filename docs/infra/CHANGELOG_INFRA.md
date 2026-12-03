@@ -80,6 +80,10 @@ Todas as alterações notáveis de infraestrutura, containers e orquestração s
   - **Por quê:** eliminar a execução como `root` dentro do container da IA, seguindo o princípio do menor privilégio e alinhando ao padrão já adotado no `DomRock-Backend`.
 
 ### Added
+- **`infra/sql/seed_homolog_usuarios.sql`**:
+  - Criado script SQL idempotente (`ON CONFLICT (email) DO NOTHING`) com os usuários padrão do sistema (`GERENTE`, `SUPERVISOR`, `ADMIN` e `AUDITOR` — `paulo@camplana.com.br`) compatível com `V2`, `V4` e `V12`.
+- **`infra/sql/seed_homolog_bases.sql`**:
+  - Criado script SQL consolidado e idempotente (`CREATE TABLE IF NOT EXISTS` + `INSERT ... ON CONFLICT DO NOTHING` + `GRANT SELECT` para `lana_leitura`) para popular o schema `public` da branch `homolog` no Neon (`neondb`) com as tabelas e dados base de simulação.
 - **`DomRock-Backend` (`V11__seed_homolog_demo.sql`)**:
   - Criada migration Flyway idempotente (`V11__seed_homolog_demo.sql`) populando o ambiente `homolog` com 6 campanhas em todos os status (`RASCUNHO`, `AGUARDANDO_APROVACAO`, `APROVADA`, `REPROVADA`, `ARQUIVADA`), 8 simulações com blocos de orçamento/meta/impacto, versões congeladas (`campanha_versao`), logs de auditoria (`campanha_status_log`) e histórico de conversas (`mensagem_chat`).
 - **`DomRock-Lana` (`requirements.txt`, `app/core/observability.py`, `main.py`, `app/agent/service.py`)**:
