@@ -5,6 +5,10 @@ Todas as alterações notáveis de infraestrutura, containers e orquestração s
 ## [Unreleased]
 
 ### Fixed
+- **`DomRock-Lana` (`app/core/config.py`, `app/rag/embeddings.py`, `main.py`, `Dockerfile`) e `infra/terraform/modules/camplana_stack/main.tf`**:
+  - Tornado o carregamento do `TextEmbedding` (`fastembed` / `onnxruntime`) lazy em `EmbeddingFastembed._get_embedder()` e adicionado suporte a `RAG_ENABLED` (`rag_habilitado`) em `Settings` e `main.py`.
+  - Removido o pré-download pesado do modelo no `DomRock-Lana/Dockerfile` e garantido `mkdir -p /opt/modelos && chmod -R 777 /opt/modelos`.
+  - Definido `RAG_ENABLED = "false"` (e `RAG_ATIVO = "false"`) em `render_env_group.lana_env` para manter o serviço dentro dos 512 MB RAM no Render Free Tier.
 - **`DomRock-Lana/requirements.txt`**:
   - Adicionados `fastembed` e `chromadb` às dependências da Lana após verificação de que o módulo `app/rag/` (`embeddings.py`, `base_vetorial.py`) e o `Dockerfile` (pré-download do modelo ONNX em `/opt/modelos`) utilizam ambas as bibliotecas.
 - **`DomRock-Backend` (`GlobalExceptionHandler.java`, `LanaClient.java`)**:

@@ -44,6 +44,8 @@ resource "render_env_group" "lana_env" {
     }
     AI_PROVIDER                 = { value = var.ai_provider }
     AI_MODEL                    = { value = var.ai_model }
+    RAG_ENABLED                 = { value = "false" }
+    RAG_ATIVO                   = { value = "false" }
     GEMINI_API_KEY              = { value = var.gemini_api_key }
     GROQ_API_KEY                = { value = var.groq_api_key }
     OPENROUTER_API_KEY          = { value = var.openrouter_api_key }
