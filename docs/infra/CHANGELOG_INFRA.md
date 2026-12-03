@@ -5,6 +5,9 @@ Todas as alterações notáveis de infraestrutura, containers e orquestração s
 ## [Unreleased]
 
 ### Fixed
+- **`DomRock-Lana` (`app/simulacao/router.py`, `app/simulacao/bases.py`)**:
+  - Adicionado `except Exception` com `logger.exception(...)` e retorno JSON estruturado (`etapa: "erro_interno"`, `tipo`, `mensagem`) em `POST /simulacao`, evitando que exceções não tratadas retornem `"Internal Server Error"` em texto puro e sejam classificadas como `"etapa": "validacao"` pelo fallback de `SimulacaoJobService.normalizarErroDaLana()` no Backend.
+  - Blindado `_contar_pendentes()` em `bases.py` contra falhas na consulta de `solicitacao_alteracao`.
 - **`DomRock-Lana` (`app/agent/service.py`, `app/agent/router.py`, `app/core/config.py`) e `infra/terraform/`**:
   - Protegidos `contexto_do_painel()` (contra `parametros: null`) e `_converter_item_historico()` (contra `texto: null`) no segundo turno de `service.py`.
   - Adicionado retry automático + fallback em `_executar_grafo()` para erros `tool_use_failed` da Groq (`BadRequestError`), além de `logger.exception(...)` e resposta JSON estruturada em `POST /agent/invoke` (`router.py`).
