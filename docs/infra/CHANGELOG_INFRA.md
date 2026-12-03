@@ -5,6 +5,8 @@ Todas as alterações notáveis de infraestrutura, containers e orquestração s
 ## [Unreleased]
 
 ### Fixed
+- **`DomRock-Frontend` (`src/types/usuarios.ts`, `src/(admin)/users/perfis.ts`, `useFormularioUsuario.ts`)**:
+  - Adicionado o perfil `AUDITOR` ao tipo `Perfil` e à lista `PERFIS` da gestão de usuários (a tela de login `src/(auth)/login/Page.vue` e a rota `/auditoria` já suportavam `AUDITOR`, mas o cadastro administrativo não listava o perfil).
 - **`DomRock-Lana` (`app/simulacao/router.py`, `app/simulacao/bases.py`)**:
   - Adicionado `except Exception` com `logger.exception(...)` e retorno JSON estruturado (`etapa: "erro_interno"`, `tipo`, `mensagem`) em `POST /simulacao`, evitando que exceções não tratadas retornem `"Internal Server Error"` em texto puro e sejam classificadas como `"etapa": "validacao"` pelo fallback de `SimulacaoJobService.normalizarErroDaLana()` no Backend.
   - Blindado `_contar_pendentes()` em `bases.py` contra falhas na consulta de `solicitacao_alteracao`.
