@@ -26,7 +26,7 @@ variable "ai_provider" {
 
 variable "ai_model" {
   type    = string
-  default = "llama-3.3-70b-versatile"
+  default = "openai/gpt-oss-120b"
 }
 
 variable "gemini_api_key" {

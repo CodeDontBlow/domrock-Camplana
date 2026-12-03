@@ -5,6 +5,10 @@ Todas as alterações notáveis de infraestrutura, containers e orquestração s
 ## [Unreleased]
 
 ### Fixed
+- **`DomRock-Lana` (`app/agent/service.py`, `app/agent/router.py`, `app/core/config.py`) e `infra/terraform/`**:
+  - Protegidos `contexto_do_painel()` (contra `parametros: null`) e `_converter_item_historico()` (contra `texto: null`) no segundo turno de `service.py`.
+  - Adicionado retry automático + fallback em `_executar_grafo()` para erros `tool_use_failed` da Groq (`BadRequestError`), além de `logger.exception(...)` e resposta JSON estruturada em `POST /agent/invoke` (`router.py`).
+  - Alinhado `AI_MODEL` padrão para `"openai/gpt-oss-120b"` em `config.py` e nas variáveis Terraform (`modules/camplana_stack`, `homolog`, `prod`).
 - **`DomRock-Lana` (`app/core/config.py`, `app/rag/embeddings.py`, `main.py`, `Dockerfile`) e `infra/terraform/modules/camplana_stack/main.tf`**:
   - Tornado o carregamento do `TextEmbedding` (`fastembed` / `onnxruntime`) lazy em `EmbeddingFastembed._get_embedder()` e adicionado suporte a `RAG_ENABLED` (`rag_habilitado`) em `Settings` e `main.py`.
   - Removido o pré-download pesado do modelo no `DomRock-Lana/Dockerfile` e garantido `mkdir -p /opt/modelos && chmod -R 777 /opt/modelos`.

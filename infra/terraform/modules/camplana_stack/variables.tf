@@ -75,7 +75,7 @@ variable "ai_provider" {
 variable "ai_model" {
   description = "Modelo principal de LLM da Lana"
   type        = string
-  default     = "llama-3.3-70b-versatile"
+  default     = "openai/gpt-oss-120b"
 }
 
 variable "gemini_api_key" {
